@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sane Asylum Presents</title>
+<meta name="description" content="Sane Asylum Presents: a first album, recorded in high school. Stream it, then step into the ward and live-code a pattern that the room reacts to.">
+<meta name="theme-color" content="#070d0b">
+<meta property="og:title" content="Sane Asylum Presents">
+<meta property="og:description" content="A first album, recorded in high school. Stream it on Bandcamp.">
+<meta property="og:type" content="music.album">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070d0b'/%3E%3Cpath d='M6 8h20v3H6zm0 6.5h20v3H6zM6 21h20v3H6z' fill='%239fe8c8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="scrim" aria-hidden="true"></div>
+<div id="dimmer" class="dimmer" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="brand" href="#top" aria-label="Sane Asylum, top of page">SANE ASYLUM</a>
+    <nav aria-label="Sections">
+      <a href="#record">Record</a>
+      <a href="#ward">Ward</a>
+      <a href="#notes">Notes</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap" id="top" aria-labelledby="title">
+    <p class="eyebrow">First album &middot; recorded in high school</p>
+    <h1 id="title" class="title">Sane Asylum<br>Presents</h1>
+    <p class="lede">My first record. Play it below, then step into the ward and watch a machine play along.</p>
+    <p class="cta">
+      <a class="btn" href="#record">Hear the record</a>
+      <a class="btn btn--ghost" href="#ward">Enter the ward</a>
+    </p>
+
+    <div id="gate" class="gate" role="region" aria-labelledby="gateTitle" hidden>
+      <h2 id="gateTitle" class="gate__title">Moving visuals ahead</h2>
+      <p>The background and the ward are animated. They can flicker, and a guard dims them if they change too fast. You can pause them at any time from the bar at the bottom of the page.</p>
+      <p class="gate__row">
+        <button type="button" class="btn" id="gateOn">Start visuals</button>
+        <button type="button" class="btn btn--ghost" id="gateStill">Keep it still</button>
+      </p>
+    </div>
+  </section>
+
+  <section class="section wrap" id="record" aria-labelledby="recordTitle">
+    <h2 id="recordTitle" class="h2"><span class="tag">01</span> The record</h2>
+    <p class="note">The player plays the real album. It lives in another site's frame, so this page cannot hear it. The visuals react to the ward's own machine, not to the record.</p>
+    <div id="bcSlot" class="bc"></div>
+  </section>
+
+  <section class="section wrap" id="ward" aria-labelledby="wardTitle">
+    <h2 id="wardTitle" class="h2"><span class="tag">02</span> The ward</h2>
+    <p class="note">Live-coded music, running in your browser. Edit the pattern, press Run, and the room reacts. It starts silent: use Sound in the bar below to hear it, and turn it off while the record plays.</p>
+
+    <div class="ward">
+      <figure class="screen" id="hydraWrap">
+        <canvas id="hydra" width="960" height="540" aria-label="Generative visual that reacts to the ward's sound" role="img"></canvas>
+        <figcaption class="screen__bar">
+          <label for="scene">Scene</label>
+          <select id="scene"></select>
+          <span class="screen__fallback">WebGL is not available here, so the scene is off.</span>
+        </figcaption>
+      </figure>
+
+      <div class="editor">
+        <div class="editor__bar">
+          <label for="pattern">Pattern</label>
+          <select id="pattern"></select>
+        </div>
+        <label class="sr-only" for="code">Strudel code</label>
+        <textarea id="code" spellcheck="false" autocomplete="off" autocapitalize="off" rows="11"></textarea>
+        <p class="editor__row">
+          <button type="button" class="btn" id="btnRun">Run</button>
+          <button type="button" class="btn btn--ghost" id="btnStop">Stop</button>
+          <span class="hint">Ctrl or Cmd + Enter runs</span>
+        </p>
+        <p id="codeStatus" class="codestatus" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="notes" aria-labelledby="notesTitle">
+    <h2 id="notesTitle" class="h2"><span class="tag">03</span> Notes</h2>
+    <div class="cols">
+      <div>
+        <h3 class="h3">How it works</h3>
+        <p>The ward runs <a href="https://strudel.cc/" rel="noopener">Strudel</a>, a live-coding language for music, inside this page. The background is <a href="https://github.com/jberg/butterchurn" rel="noopener">butterchurn</a>, a browser version of the Milkdrop visualizer. The scene in the ward is <a href="https://hydra.ojack.xyz/" rel="noopener">Hydra</a>. All three read the same signal from Strudel.</p>
+      </div>
+      <div>
+        <h3 class="h3">Light and motion</h3>
+        <p>Visuals start only after you choose. Pause them any time from the bottom bar. If your system asks for reduced motion, the page stays still until you start it. A guard watches the background and dims it if it flashes more than two or three times in a second. It is an approximation, not a medical test.</p>
+      </div>
+      <div>
+        <h3 class="h3">Source and licences</h3>
+        <p>Strudel and Hydra are AGPL-3.0, so this site is too, and its source is public. See the table below.</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="lic">
+        <caption class="sr-only">Libraries used, with versions, licences and source</caption>
+        <thead><tr><th scope="col">Part</th><th scope="col">Version</th><th scope="col">Licence</th><th scope="col">Source</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">This site</th><td>&mdash;</td><td>AGPL-3.0-or-later</td><td id="srcCell">See repository link when published</td></tr>
+          <tr><th scope="row">Strudel (@strudel/web)</th><td>1.3.0</td><td>AGPL-3.0-or-later</td><td><a href="https://codeberg.org/uzu/strudel" rel="noopener">codeberg.org/uzu/strudel</a></td></tr>
+          <tr><th scope="row">Hydra (hydra-synth)</th><td>1.4.0</td><td>AGPL-3.0</td><td><a href="https://github.com/hydra-synth/hydra-synth" rel="noopener">github.com/hydra-synth/hydra-synth</a></td></tr>
+          <tr><th scope="row">butterchurn</th><td>2.6.7</td><td>MIT</td><td><a href="https://github.com/jberg/butterchurn" rel="noopener">github.com/jberg/butterchurn</a></td></tr>
+          <tr><th scope="row">butterchurn presets (minimal)</th><td>2.4.7</td><td>MIT</td><td><a href="https://github.com/jberg/butterchurn-presets" rel="noopener">github.com/jberg/butterchurn-presets</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Sane Asylum Presents. Recorded in high school. The libraries above keep their own licences; copies are in <code>assets/vendor/</code>.</p>
+  </div>
+</footer>
+
+<div class="dock" role="group" aria-label="Visual and sound controls">
+  <button type="button" class="dock__btn" id="btnVisuals" aria-pressed="false">Start visuals</button>
+  <button type="button" class="dock__btn" id="btnSound" aria-pressed="false">Sound: off</button>
+  <button type="button" class="dock__btn" id="btnPreset">Next background</button>
+  <span class="dock__info"><span id="presetName"></span><span id="guardNote" role="status" aria-live="polite"></span></span>
+</div>
+
+<noscript><p class="noscript">This page needs JavaScript for the ward and the visuals. The record is on <a href="https://saneasylum.bandcamp.com/album/sane-asylum-presents">Bandcamp</a>.</p></noscript>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/vendor/strudel-web.1.3.0.js"></script>
+<script src="assets/vendor/hydra-synth.1.4.0.js"></script>
+<script src="assets/vendor/butterchurn.2.6.7.min.js"></script>
+<script src="assets/vendor/butterchurn-presets-minimal.2.4.7.min.js"></script>
+<script src="assets/js/audio.js"></script>
+<script src="assets/js/visuals.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

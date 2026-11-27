@@ -11,5 +11,5 @@ window.SA_CONFIG = {
 
   // Public repository for this site. AGPL-3.0 needs the source to be offered
   // to visitors. Set this when the repository is published.
-  sourceUrl: null
+  sourceUrl: 'https://github.com/ThatMrE/sane-asylum'
 };

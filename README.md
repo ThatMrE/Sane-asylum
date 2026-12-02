@@ -1,6 +1,6 @@
-# Sane Asylum Presents
+# Sane Asylum Presents...
 
-A static site for the album *Sane Asylum Presents*: a Bandcamp player, plus "the ward",
+A static site for the album *Sane Asylum Presents...*: a Bandcamp player, plus "the ward",
 a place to live-code music in the browser and watch the room react.
 
 No build step and no dependencies to install. Everything is served as plain files.

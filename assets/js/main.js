@@ -20,7 +20,7 @@
       f.loading = 'lazy';
       f.setAttribute('seamless', '');
       f.src = 'https://bandcamp.com/EmbeddedPlayer/album=' + id +
-        '/size=large/bgcol=0e1815/linkcol=9fe8c8/tracklist=true/artwork=small/transparent=true/';
+        '/size=large/bgcol=0e1815/linkcol=9fe8c8/tracklist=false/artwork=small/transparent=true/';
       slot.appendChild(f);
       var a = document.createElement('p');
       a.className = 'bc__alt';

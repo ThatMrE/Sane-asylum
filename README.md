@@ -56,7 +56,8 @@ Visitors watch in silence unless they press Sound, so the ward never competes wi
   real hardware are untested.
 - Audible output. Tests confirm the analyser sees the signal and the Sound switch moves the gain,
   but nobody has listened to it.
-- The Bandcamp embed itself, until an album ID is set.
+- The Bandcamp player in a browser. The album ID (`2252300793`) comes from Bandcamp's own embed code,
+  but Bandcamp serves a bot challenge to automated fetches, so the player has not been loaded from here.
 
 ## Licences
 

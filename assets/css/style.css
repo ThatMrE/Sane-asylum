@@ -126,7 +126,7 @@ body.no-webgl #bg { display: none; }
 
 /* ---- Bandcamp slot ---- */
 .bc { background: var(--panel); border: 1px solid var(--line); padding: 0.75rem; }
-.bc iframe { display: block; width: 100%; height: 472px; border: 0; background: transparent; }
+.bc iframe { display: block; width: 100%; height: 120px; border: 0; background: transparent; } /* Bandcamp slim player, no tracklist */
 .bc__alt { margin: 0.6rem 0.25rem 0.1rem !important; font: 0.85rem var(--mono); }
 .bc--card { padding: 1.6rem; border-left: 4px solid var(--orange); }
 .bc--card p { margin: 0 0 0.9rem; }
@@ -213,5 +213,4 @@ textarea {
 @media (max-width: 40rem) {
   .top nav { gap: 0.9rem; }
   textarea { font-size: 16px; } /* stops iOS zooming into the field */
-  .bc iframe { height: 420px; }
 }

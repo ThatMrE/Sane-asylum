@@ -26,6 +26,9 @@ Edit `assets/js/config.js`:
 | `bandcampAlbumId` | The number after `album=` in Bandcamp's **Share / Embed** code. Until set, the page shows a link card. |
 | `sourceUrl` | The public repository for this site. **Required by the AGPL** once the site is published. |
 
+The album ID is `2252300793`. The player was checked on a Netlify deploy preview: it loads
+"Sane Asylum Presents... by Sane Asylum" and shows track 1, "Intro - The Band, The Legend".
+
 ## How the sound and visuals fit together
 
 The Bandcamp player is a cross-origin iframe, so no page script can read its audio.
@@ -56,7 +59,6 @@ Visitors watch in silence unless they press Sound, so the ward never competes wi
   real hardware are untested.
 - Audible output. Tests confirm the analyser sees the signal and the Sound switch moves the gain,
   but nobody has listened to it.
-- The Bandcamp embed itself, until an album ID is set.
 
 ## Licences
 

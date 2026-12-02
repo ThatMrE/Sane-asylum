@@ -16,7 +16,7 @@
     var id = CFG.bandcampAlbumId;
     if (id && /^\d+$/.test(String(id))) {
       var f = document.createElement('iframe');
-      f.title = 'Sane Asylum Presents, on Bandcamp';
+      f.title = 'Sane Asylum Presents... on Bandcamp';
       f.loading = 'lazy';
       f.setAttribute('seamless', '');
       f.src = 'https://bandcamp.com/EmbeddedPlayer/album=' + id +
@@ -29,7 +29,7 @@
     } else {
       slot.classList.add('bc--card');
       slot.innerHTML =
-        '<p class="bc__title">Sane Asylum Presents</p>' +
+        '<p class="bc__title">Sane Asylum Presents...</p>' +
         '<p>Stream or buy the album on Bandcamp.</p>' +
         '<p><a class="btn" rel="noopener" href="' + CFG.bandcampUrl + '">Listen on Bandcamp</a></p>';
     }

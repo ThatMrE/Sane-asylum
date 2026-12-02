@@ -26,8 +26,9 @@ Edit `assets/js/config.js`:
 | `bandcampAlbumId` | The number after `album=` in Bandcamp's **Share / Embed** code. Until set, the page shows a link card. |
 | `sourceUrl` | The public repository for this site. **Required by the AGPL** once the site is published. |
 
-The album ID is `2252300793`. The player was checked on a Netlify deploy preview: it loads
-"Sane Asylum Presents... by Sane Asylum" and shows track 1, "Intro - The Band, The Legend".
+The album ID is `2252300793`. The player shows the tracklist: four tracks (Intro - The Band, The Legend;
+Brown Suga'; Badlands; Checkmate). The list ends 257px down the player, so the iframe is 272px tall. If tracks
+are added on Bandcamp, raise that height in `assets/css/style.css`.
 
 ## How the sound and visuals fit together
 

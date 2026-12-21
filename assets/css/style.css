@@ -10,6 +10,8 @@
   --orange: #ff7a2f;
   --line: #24382f;
   --danger: #ff9a8a;
+  /* Form edges need 3:1 against the field fill (WCAG 1.4.11). --line is decorative. */
+  --control: #567a68;
   --display: "Arial Black", "Helvetica Neue", Arial, system-ui, sans-serif;
   --body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Courier New", monospace;
@@ -150,13 +152,13 @@ body.no-webgl .screen__fallback, body.no-hydra .screen__fallback { display: inli
 
 select {
   font: 0.85rem var(--mono); color: var(--ink); background: #0e1c17;
-  border: 1px solid var(--line); padding: 0.45rem 0.6rem; min-height: 2.25rem;
+  border: 1px solid var(--control); padding: 0.45rem 0.6rem; min-height: 2.25rem;
 }
 
 .editor { background: var(--panel); border: 1px solid var(--line); }
 textarea {
   display: block; width: 100%; min-height: 15rem; resize: vertical;
-  padding: 0.9rem; border: 0; border-bottom: 1px solid var(--line);
+  padding: 0.9rem; border: 0; border-bottom: 1px solid var(--control);
   background: #050b09; color: var(--mint);
   font: 0.9rem/1.55 var(--mono); tab-size: 2;
 }

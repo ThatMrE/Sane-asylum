@@ -3,11 +3,19 @@
 A static site for the album *Sane Asylum Presents...*: a Bandcamp player, plus "the ward",
 a place to live-code music in the browser and watch the room react.
 
+**Live site:** [https://sane-asylum.netlify.app](https://sane-asylum.netlify.app)
+
 No build step and no dependencies to install. Everything is served as plain files.
 
+## Preview locally
+
+From the repository root:
+
 ```bash
-python3 -m http.server 8000   # then open http://localhost:8000
+python3 -m http.server 8000
 ```
+
+Then open [http://localhost:8000](http://localhost:8000). Netlify publishes the same root (`publish = "."` in `netlify.toml`); there is nothing to compile.
 
 ## What is on the page
 
@@ -62,6 +70,8 @@ Visitors watch in silence unless they press Sound, so the ward never competes wi
   but nobody has listened to it.
 
 ## Licences
+
+Copyright (C) 2026 Elliot Roth.
 
 This site is **AGPL-3.0-or-later** because it includes Strudel and Hydra, which are AGPL. See `LICENSE`.
 
